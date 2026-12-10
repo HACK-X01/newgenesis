@@ -167,8 +167,20 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
         <div className="mt-14 space-y-10">
           {SERVICES_DATA.map((service, index) => {
             const isEven = index % 2 === 1;
+            const bgImage =
+              service.id === "website-development"
+                ? "/images/cafe.jpg"
+                : service.id === "mobile-web-apps"
+                ? "/images/gym.jpg"
+                : "/images/custom.jpg";
             return (
-              <TiltCard key={service.id} maxTilt={3.5} className="gsap-reveal p-6 sm:p-10 lg:p-12">
+              <TiltCard
+                key={service.id}
+                maxTilt={3.5}
+                backgroundImage={bgImage}
+                backgroundOpacity="opacity-22 group-hover:opacity-30"
+                className="gsap-reveal p-6 sm:p-10 lg:p-12"
+              >
                 <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
                   {/* Details Column */}
                   <div className={`lg:col-span-7 ${isEven ? "lg:order-2" : ""}`}>
@@ -185,7 +197,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                     <h3 className="mt-5 font-display text-2xl font-extrabold text-white sm:text-4xl">
                       {service.headline}
                     </h3>
-                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#A1A1A1] sm:text-base">
+                    <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#DFDBD2] drop-shadow-[0_1px_8px_rgba(0,0,0,0.9)] sm:text-base">
                       {service.description}
                     </p>
 
@@ -198,7 +210,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                           {service.industriesOrSolutions.map((item) => (
                             <span
                               key={item.label}
-                              className="inline-flex items-center gap-2 rounded-lg border border-[#D4AF37]/25 bg-white/[0.03] py-1.5 pl-1.5 pr-3 text-xs font-medium text-white/90 transition-colors hover:border-[#F5D76E]/55"
+                              className="inline-flex items-center gap-2 rounded-lg border border-[#D4AF37]/30 bg-[#050505]/75 py-1.5 pl-1.5 pr-3 text-xs font-medium text-white backdrop-blur-sm transition-colors hover:border-[#F5D76E]/65"
                             >
                               <img
                                 src={item.image}
@@ -224,7 +236,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                             {service.features.map((feat) => (
                               <li
                                 key={feat}
-                                className="flex items-center gap-2 text-xs text-[#A1A1A1] sm:text-sm"
+                                className="flex items-center gap-2 text-xs text-[#DFDBD2] sm:text-sm"
                               >
                                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#D4AF37]" />
                                 <span>{feat}</span>

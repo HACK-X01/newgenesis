@@ -49,29 +49,25 @@ export function IndustriesSection() {
           {INDUSTRIES_WE_SERVE.map((industry) => {
             const Icon = ICON_MAP[industry.iconName];
             return (
-              <TiltCard key={industry.id} className="gsap-reveal p-7">
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#D4AF37]/35 bg-gradient-to-br from-[#D4AF37]/20 to-transparent text-[#F5D76E] shadow-[0_0_20px_rgba(212,175,55,0.18)] transition-transform duration-300 group-hover:scale-110">
+              <TiltCard
+                key={industry.id}
+                backgroundImage={industry.image}
+                backgroundOpacity="opacity-45 group-hover:opacity-55"
+                className="gsap-reveal min-h-[260px] p-7"
+              >
+                <div className="flex h-full flex-col justify-between">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#F5D76E]/45 bg-[#050505]/75 text-[#F5D76E] backdrop-blur-md shadow-[0_0_20px_rgba(212,175,55,0.22)] transition-transform duration-300 group-hover:scale-110">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <div className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-[#D4AF37]/40 bg-[#050505] shadow-[0_0_18px_rgba(212,175,55,0.16)]">
-                    <img
-                      src={industry.image}
-                      alt={industry.name}
-                      width={56}
-                      height={56}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
-                    />
+                  <div className="mt-8">
+                    <h3 className="font-display text-lg font-bold text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
+                      {industry.name}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#E5E0D5] drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
+                      {industry.description}
+                    </p>
                   </div>
                 </div>
-                <h3 className="mt-6 font-display text-lg font-bold text-white">
-                  {industry.name}
-                </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#A1A1A1]">
-                  {industry.description}
-                </p>
               </TiltCard>
             );
           })}

@@ -92,9 +92,15 @@ export function PortfolioSection({ onBuildSimilar }: PortfolioSectionProps) {
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
               className="h-full"
             >
-              <TiltCard maxTilt={4} className="flex h-full flex-col">
+              <TiltCard
+                key={item.id}
+                maxTilt={4}
+                backgroundImage={item.image}
+                backgroundOpacity="opacity-35 group-hover:opacity-45"
+                className="flex h-full flex-col"
+              >
               {/* Device Mockup Preview Header */}
-              <div className="border-b border-[#D4AF37]/20 bg-gradient-to-br from-[#D4AF37]/10 via-[#0A0A0A] to-[#050505] p-6">
+              <div className="border-b border-[#D4AF37]/25 bg-gradient-to-br from-[#D4AF37]/12 via-[#0A0A0A]/75 to-[#050505]/80 p-6 backdrop-blur-sm">
                 <div className="mb-4 flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 rounded-full border border-[#F5D76E]/45 bg-[#D4AF37]/15 px-3 py-1 font-mono-label text-[10px] font-bold uppercase tracking-widest text-[#F5D76E]">
                     {item.isDemoConcept ? "Demo Concept" : "Client Project"}
@@ -151,35 +157,22 @@ export function PortfolioSection({ onBuildSimilar }: PortfolioSectionProps) {
               </div>
 
               {/* Card Body */}
-              <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
+              <div className="flex flex-1 flex-col justify-between bg-gradient-to-t from-[#050505]/95 via-[#050505]/75 to-transparent p-6 sm:p-8">
                 <div>
-                  <div className="flex items-center gap-3.5">
-                    <img
-                      src={item.image}
-                      alt={item.industry}
-                      width={44}
-                      height={44}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-11 w-11 shrink-0 rounded-xl border border-[#D4AF37]/45 object-cover shadow-[0_0_14px_rgba(212,175,55,0.2)]"
-                    />
-                    <div>
-                      <span className="font-mono-label text-xs uppercase tracking-widest text-[#D4AF37]">
-                        {item.industry}
-                      </span>
-                      <h3 className="mt-0.5 font-display text-xl font-bold text-white sm:text-2xl">
-                        {item.title}
-                      </h3>
-                    </div>
-                  </div>
-                  <p className="mt-4 text-sm leading-relaxed text-[#A1A1A1]">
+                  <span className="font-mono-label text-xs font-semibold uppercase tracking-widest text-[#F5D76E] drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+                    {item.industry}
+                  </span>
+                  <h3 className="mt-1.5 font-display text-xl font-bold text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] sm:text-2xl">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#E5E0D5] drop-shadow-[0_1px_8px_rgba(0,0,0,0.95)]">
                     {item.summary}
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {item.capabilities.map((cap) => (
                       <span
                         key={cap}
-                        className="rounded-md border border-[#D4AF37]/20 bg-white/[0.02] px-2.5 py-1 text-xs text-white/85"
+                        className="rounded-md border border-[#D4AF37]/30 bg-[#050505]/70 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm"
                       >
                         {cap}
                       </span>
