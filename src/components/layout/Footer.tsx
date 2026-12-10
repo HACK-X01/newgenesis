@@ -81,14 +81,19 @@ export function Footer() {
 
         <div className="flex flex-col items-start justify-between gap-3 pt-7 text-xs text-[#A1A1A1] sm:flex-row sm:items-center">
           <p>© 2026 {SITE_CONFIG.brandName}. All Rights Reserved.</p>
-          <p>
-            Direct Contact:{" "}
-            <a
-              href={SITE_CONFIG.phoneHref}
-              className="font-semibold text-[#F5D76E] hover:underline"
-            >
-              {SITE_CONFIG.contactPerson} ({SITE_CONFIG.phoneDisplay})
-            </a>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>Direct Contact:</span>
+            {SITE_CONFIG.contacts.map((person, index) => (
+              <span key={person.phoneHref} className="inline-flex items-center gap-3">
+                {index > 0 && <span className="text-[#D4AF37]/50">•</span>}
+                <a
+                  href={person.phoneHref}
+                  className="font-semibold text-[#F5D76E] hover:underline"
+                >
+                  {person.name} ({person.phoneDisplay})
+                </a>
+              </span>
+            ))}
           </p>
         </div>
       </div>

@@ -174,15 +174,24 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
 
             {/* Direct Action Buttons */}
             <div className="mt-8 flex flex-wrap gap-4">
-              <MagneticButton
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="gold"
-              >
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp ({SITE_CONFIG.contactPerson})
-              </MagneticButton>
+              {SITE_CONFIG.contacts.map((person, index) => (
+                <MagneticButton
+                  key={person.phoneHref}
+                  href={buildWhatsAppUrl(
+                    undefined,
+                    person.whatsappNumber,
+                    person.name
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant={index === 0 ? "gold" : "glass"}
+                >
+                  <MessageCircle
+                    className={`h-4 w-4 ${index === 0 ? "" : "text-[#F5D76E]"}`}
+                  />
+                  WhatsApp ({person.name})
+                </MagneticButton>
+              ))}
 
               <MagneticButton href={SITE_CONFIG.emailHref} variant="glass">
                 <Mail className="h-4 w-4 text-[#F5D76E]" />
@@ -196,16 +205,18 @@ export function ContactSection({ preselectedService }: ContactSectionProps) {
                 Direct Agency Desk
               </div>
               <div className="mt-4 space-y-3.5 text-sm">
-                <a
-                  href={SITE_CONFIG.phoneHref}
-                  className="flex items-center gap-3 text-white transition-colors hover:text-[#F5D76E]"
-                >
-                  <Phone className="h-4 w-4 text-[#D4AF37]" />
-                  <span>
-                    {SITE_CONFIG.contactPerson}:{" "}
-                    <strong>{SITE_CONFIG.phoneDisplay}</strong>
-                  </span>
-                </a>
+                {SITE_CONFIG.contacts.map((person) => (
+                  <a
+                    key={person.phoneHref}
+                    href={person.phoneHref}
+                    className="flex items-center gap-3 text-white transition-colors hover:text-[#F5D76E]"
+                  >
+                    <Phone className="h-4 w-4 text-[#D4AF37]" />
+                    <span>
+                      {person.name}: <strong>{person.phoneDisplay}</strong>
+                    </span>
+                  </a>
+                ))}
                 <a
                   href={SITE_CONFIG.emailHref}
                   className="flex items-center gap-3 text-[#A1A1A1] transition-colors hover:text-[#F5D76E]"
