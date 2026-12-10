@@ -206,6 +206,7 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                                 width={24}
                                 height={24}
                                 loading="lazy"
+                                decoding="async"
                                 className="h-6 w-6 shrink-0 rounded-md border border-[#D4AF37]/40 object-cover"
                               />
                               <span>{item.label}</span>

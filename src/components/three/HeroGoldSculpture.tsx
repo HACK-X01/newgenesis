@@ -47,7 +47,7 @@ export function HeroGoldSculpture() {
       antialias: !isMobile,
       powerPreference: "high-performance",
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.5));
     renderer.setSize(width, height);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
@@ -173,33 +173,44 @@ export function HeroGoldSculpture() {
     resizeObserver.observe(container);
 
     let rafId = 0;
+    let isVisible = true;
     const clock = new THREE.Clock();
 
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = Boolean(entries[0]?.isIntersecting);
+      },
+      { threshold: 0.05 }
+    );
+    visibilityObserver.observe(container);
+
     const animate = () => {
-      const elapsed = clock.getElapsedTime();
+      if (isVisible && !document.hidden) {
+        const elapsed = clock.getElapsedTime();
 
-      if (!reduceMotion) {
-        coreMesh.rotation.y = elapsed * 0.24;
-        coreMesh.rotation.x = Math.sin(elapsed * 0.3) * 0.18;
+        if (!reduceMotion) {
+          coreMesh.rotation.y = elapsed * 0.24;
+          coreMesh.rotation.x = Math.sin(elapsed * 0.3) * 0.18;
 
-        cageLines.rotation.y = -elapsed * 0.16;
-        cageLines.rotation.z = elapsed * 0.1;
+          cageLines.rotation.y = -elapsed * 0.16;
+          cageLines.rotation.z = elapsed * 0.1;
 
-        ring1.rotation.z = elapsed * 0.35;
-        ring2.rotation.z = -elapsed * 0.28;
-        ring3.rotation.x = Math.PI / 2.2 + Math.sin(elapsed * 0.35) * 0.15;
-        ring3.rotation.z = elapsed * 0.2;
+          ring1.rotation.z = elapsed * 0.35;
+          ring2.rotation.z = -elapsed * 0.28;
+          ring3.rotation.x = Math.PI / 2.2 + Math.sin(elapsed * 0.35) * 0.15;
+          ring3.rotation.z = elapsed * 0.2;
 
-        sparkPoints.rotation.y = elapsed * 0.12;
-        sparkPoints.rotation.x = Math.cos(elapsed * 0.2) * 0.1;
+          sparkPoints.rotation.y = elapsed * 0.12;
+          sparkPoints.rotation.x = Math.cos(elapsed * 0.2) * 0.1;
 
-        group.position.y = Math.sin(elapsed * 1.1) * 0.08;
+          group.position.y = Math.sin(elapsed * 1.1) * 0.08;
+        }
+
+        group.rotation.y += (mouseX * 0.65 - group.rotation.y) * 0.05;
+        group.rotation.x += (mouseY * 0.45 - group.rotation.x) * 0.05;
+
+        renderer.render(scene, camera);
       }
-
-      group.rotation.y += (mouseX * 0.65 - group.rotation.y) * 0.05;
-      group.rotation.x += (mouseY * 0.45 - group.rotation.x) * 0.05;
-
-      renderer.render(scene, camera);
       rafId = window.requestAnimationFrame(animate);
     };
 
@@ -209,6 +220,7 @@ export function HeroGoldSculpture() {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", handlePointerMove);
       resizeObserver.disconnect();
+      visibilityObserver.disconnect();
 
       coreGeom.dispose();
       cageGeom.dispose();

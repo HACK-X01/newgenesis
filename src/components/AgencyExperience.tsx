@@ -1,11 +1,10 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Preloader } from "@/components/ui/Preloader";
-import { CustomCursor } from "@/components/ui/CustomCursor";
-import { GoldParticleField } from "@/components/three/GoldParticleField";
 import { Navbar } from "@/components/layout/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { AboutSection } from "@/components/sections/AboutSection";
@@ -16,6 +15,20 @@ import { WhyChooseSection } from "@/components/sections/WhyChooseSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Footer } from "@/components/layout/Footer";
+
+const CustomCursor = dynamic(
+  () =>
+    import("@/components/ui/CustomCursor").then((mod) => mod.CustomCursor),
+  { ssr: false }
+);
+
+const GoldParticleField = dynamic(
+  () =>
+    import("@/components/three/GoldParticleField").then(
+      (mod) => mod.GoldParticleField
+    ),
+  { ssr: false }
+);
 
 export function AgencyExperience() {
   const rootRef = useRef<HTMLDivElement>(null);

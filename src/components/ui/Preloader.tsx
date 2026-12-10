@@ -13,7 +13,7 @@ export function Preloader() {
     ).matches;
     const timer = window.setTimeout(
       () => setVisible(false),
-      prefersReduced ? 250 : 1200
+      prefersReduced ? 120 : 320
     );
     return () => window.clearTimeout(timer);
   }, []);
@@ -24,7 +24,7 @@ export function Preloader() {
         <motion.div
           key="newgenesis-preloader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{ opacity: 0, transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] } }}
           className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-[#050505] px-6 text-center"
           aria-hidden="true"
         >
@@ -65,7 +65,7 @@ export function Preloader() {
               <motion.div
                 initial={{ x: "-100%" }}
                 animate={{ x: "0%" }}
-                transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                 className="h-full w-full bg-gradient-to-r from-[#8C6A18] via-[#F5D76E] to-[#D4AF37]"
               />
             </div>

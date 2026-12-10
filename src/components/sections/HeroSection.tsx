@@ -1,10 +1,28 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { ArrowDownRight, ArrowRight, Sparkles } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { MagneticButton } from "@/components/ui/MagneticButton";
-import { HeroGoldSculpture } from "@/components/three/HeroGoldSculpture";
+
+const HeroGoldSculpture = dynamic(
+  () =>
+    import("@/components/three/HeroGoldSculpture").then(
+      (mod) => mod.HeroGoldSculpture
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        className="relative flex h-[340px] w-full items-center justify-center sm:h-[430px] lg:h-[540px]"
+        aria-hidden="true"
+      >
+        <div className="h-56 w-56 animate-pulse rounded-full border border-[#D4AF37]/30 bg-gradient-to-br from-[#D4AF37]/15 via-transparent to-[#F5D76E]/10 shadow-[0_0_80px_rgba(212,175,55,0.2)] sm:h-72 sm:w-72" />
+      </div>
+    ),
+  }
+);
 
 export function HeroSection() {
   return (

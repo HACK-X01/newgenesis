@@ -160,6 +160,7 @@ export function PortfolioSection({ onBuildSimilar }: PortfolioSectionProps) {
                       width={44}
                       height={44}
                       loading="lazy"
+                      decoding="async"
                       className="h-11 w-11 shrink-0 rounded-xl border border-[#D4AF37]/45 object-cover shadow-[0_0_14px_rgba(212,175,55,0.2)]"
                     />
                     <div>
