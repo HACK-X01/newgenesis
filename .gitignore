@@ -1,0 +1,17 @@
+# Dependencies
+/node_modules
+
+# Next.js build output
+/.next/
+/out/
+
+# Local inquiry storage & logs
+/data/
+*.log
+
+# Environment files
+.env
+.env.*
+
+# TypeScript incremental cache
+tsconfig.tsbuildinfo
