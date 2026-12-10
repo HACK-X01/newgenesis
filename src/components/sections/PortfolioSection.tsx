@@ -153,13 +153,25 @@ export function PortfolioSection({ onBuildSimilar }: PortfolioSectionProps) {
               {/* Card Body */}
               <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
                 <div>
-                  <span className="font-mono-label text-xs uppercase tracking-widest text-[#D4AF37]">
-                    {item.industry}
-                  </span>
-                  <h3 className="mt-2 font-display text-xl font-bold text-white sm:text-2xl">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#A1A1A1]">
+                  <div className="flex items-center gap-3.5">
+                    <img
+                      src={item.image}
+                      alt={item.industry}
+                      width={44}
+                      height={44}
+                      loading="lazy"
+                      className="h-11 w-11 shrink-0 rounded-xl border border-[#D4AF37]/45 object-cover shadow-[0_0_14px_rgba(212,175,55,0.2)]"
+                    />
+                    <div>
+                      <span className="font-mono-label text-xs uppercase tracking-widest text-[#D4AF37]">
+                        {item.industry}
+                      </span>
+                      <h3 className="mt-0.5 font-display text-xl font-bold text-white sm:text-2xl">
+                        {item.title}
+                      </h3>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-sm leading-relaxed text-[#A1A1A1]">
                     {item.summary}
                   </p>
                   <div className="mt-5 flex flex-wrap gap-2">

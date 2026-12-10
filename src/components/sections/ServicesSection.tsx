@@ -197,10 +197,18 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                         <div className="mt-3.5 flex flex-wrap gap-2">
                           {service.industriesOrSolutions.map((item) => (
                             <span
-                              key={item}
-                              className="rounded-lg border border-[#D4AF37]/20 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-white/90"
+                              key={item.label}
+                              className="inline-flex items-center gap-2 rounded-lg border border-[#D4AF37]/25 bg-white/[0.03] py-1.5 pl-1.5 pr-3 text-xs font-medium text-white/90 transition-colors hover:border-[#F5D76E]/55"
                             >
-                              {item}
+                              <img
+                                src={item.image}
+                                alt={item.label}
+                                width={24}
+                                height={24}
+                                loading="lazy"
+                                className="h-6 w-6 shrink-0 rounded-md border border-[#D4AF37]/40 object-cover"
+                              />
+                              <span>{item.label}</span>
                             </span>
                           ))}
                         </div>

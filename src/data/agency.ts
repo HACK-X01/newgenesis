@@ -4,6 +4,11 @@ export interface AboutHighlight {
   description: string;
 }
 
+export interface ServiceTaggedItem {
+  label: string;
+  image: string;
+}
+
 export interface ServiceItem {
   id: string;
   code: string;
@@ -11,7 +16,7 @@ export interface ServiceItem {
   headline: string;
   description: string;
   listTitlePrimary: string;
-  industriesOrSolutions: string[];
+  industriesOrSolutions: ServiceTaggedItem[];
   listTitleSecondary?: string;
   features?: string[];
   ctaLabel?: string;
@@ -22,6 +27,7 @@ export interface IndustryCard {
   id: string;
   name: string;
   description: string;
+  image: string;
   iconName:
     | "Utensils"
     | "Dumbbell"
@@ -80,15 +86,15 @@ export const SERVICES_DATA: ServiceItem[] = [
       "We design and develop modern, responsive, fast-loading websites that help businesses build their online presence and attract customers.",
     listTitlePrimary: "Industries We Build Websites For",
     industriesOrSolutions: [
-      "Cafes & Restaurants",
-      "Gyms & Fitness Studios",
-      "Hotels & Resorts",
-      "Retail Businesses",
-      "Corporate Companies",
-      "Startups",
-      "Personal Portfolios",
-      "E-commerce Businesses",
-      "Real Estate Businesses",
+      { label: "Cafes & Restaurants", image: "/images/cafe.jpg" },
+      { label: "Gyms & Fitness Studios", image: "/images/gym.jpg" },
+      { label: "Hotels & Resorts", image: "/images/cafe.jpg" },
+      { label: "Retail Businesses", image: "/images/store.jpg" },
+      { label: "Corporate Companies", image: "/images/business.jpg" },
+      { label: "Startups", image: "/images/startup.jpg" },
+      { label: "Personal Portfolios", image: "/images/startup.jpg" },
+      { label: "E-commerce Businesses", image: "/images/store.jpg" },
+      { label: "Real Estate Businesses", image: "/images/business.jpg" },
     ],
     listTitleSecondary: "Core Capabilities",
     features: [
@@ -112,14 +118,14 @@ export const SERVICES_DATA: ServiceItem[] = [
       "We develop customized applications that simplify business operations, improve customer experience, and automate everyday tasks.",
     listTitlePrimary: "Specialized Industry Apps",
     industriesOrSolutions: [
-      "Gym Management Applications",
-      "Medical & Pharmacy Applications",
-      "Hospital Management Systems",
-      "School & Education Applications",
-      "Departmental Store Applications",
-      "Inventory Management Apps",
-      "Business Management Applications",
-      "Customer Management Systems",
+      { label: "Gym Management Applications", image: "/images/gym.jpg" },
+      { label: "Medical & Pharmacy Applications", image: "/images/medical.jpg" },
+      { label: "Hospital Management Systems", image: "/images/medical.jpg" },
+      { label: "School & Education Applications", image: "/images/school.jpg" },
+      { label: "Departmental Store Applications", image: "/images/store.jpg" },
+      { label: "Inventory Management Apps", image: "/images/store.jpg" },
+      { label: "Business Management Applications", image: "/images/business.jpg" },
+      { label: "Customer Management Systems", image: "/images/custom.jpg" },
     ],
     listTitleSecondary: "Engineering & Platforms",
     features: [
@@ -145,17 +151,17 @@ export const SERVICES_DATA: ServiceItem[] = [
       "Have a unique business requirement or an innovative idea? We build customized digital solutions based on your exact requirements.",
     listTitlePrimary: "Possible Custom Solutions",
     industriesOrSolutions: [
-      "CRM Software",
-      "ERP Systems",
-      "HRMS Solutions",
-      "Billing Software",
-      "Inventory Management",
-      "School Management Systems",
-      "Business Automation",
-      "Custom Dashboards",
-      "SaaS Platforms",
-      "AI-Powered Applications",
-      "Custom APIs & Integrations",
+      { label: "CRM Software", image: "/images/business.jpg" },
+      { label: "ERP Systems", image: "/images/business.jpg" },
+      { label: "HRMS Solutions", image: "/images/business.jpg" },
+      { label: "Billing Software", image: "/images/store.jpg" },
+      { label: "Inventory Management", image: "/images/store.jpg" },
+      { label: "School Management Systems", image: "/images/school.jpg" },
+      { label: "Business Automation", image: "/images/custom.jpg" },
+      { label: "Custom Dashboards", image: "/images/startup.jpg" },
+      { label: "SaaS Platforms", image: "/images/startup.jpg" },
+      { label: "AI-Powered Applications", image: "/images/custom.jpg" },
+      { label: "Custom APIs & Integrations", image: "/images/custom.jpg" },
     ],
     ctaLabel: "Discuss Your Idea",
     visualType: "modules",
@@ -168,6 +174,7 @@ export const INDUSTRIES_WE_SERVE: IndustryCard[] = [
     name: "Food & Hospitality",
     description:
       "Interactive digital menus, table reservations, QR ordering, and hospitality booking portals for cafes, restaurants, and hotels.",
+    image: "/images/cafe.jpg",
     iconName: "Utensils",
   },
   {
@@ -175,6 +182,7 @@ export const INDUSTRIES_WE_SERVE: IndustryCard[] = [
     name: "Fitness & Wellness",
     description:
       "High-converting gym websites, member check-in apps, renewal alerts, and workout & nutrition management platforms.",
+    image: "/images/gym.jpg",
     iconName: "Dumbbell",
   },
   {
@@ -182,6 +190,7 @@ export const INDUSTRIES_WE_SERVE: IndustryCard[] = [
     name: "Healthcare & Medical",
     description:
       "Hospital OPD queues, doctor scheduling, digital prescriptions, and pharmacy stock & expiry tracking systems.",
+    image: "/images/medical.jpg",
     iconName: "Stethoscope",
   },
   {
@@ -189,6 +198,7 @@ export const INDUSTRIES_WE_SERVE: IndustryCard[] = [
     name: "Education",
     description:
       "Connected school and institute apps for attendance, online fee collection, homework, notices, and exam portals.",
+    image: "/images/school.jpg",
     iconName: "GraduationCap",
   },
   {
@@ -196,6 +206,7 @@ export const INDUSTRIES_WE_SERVE: IndustryCard[] = [
     name: "Retail & E-commerce",
     description:
       "Departmental store POS & inventory suites, branded e-commerce storefronts, loyalty wallets, and delivery apps.",
+    image: "/images/store.jpg",
     iconName: "ShoppingBag",
   },
   {
@@ -203,6 +214,7 @@ export const INDUSTRIES_WE_SERVE: IndustryCard[] = [
     name: "Finance & Business",
     description:
       "Automated GST billing, CRM pipelines, HRMS operations, and executive analytics tailored to your business rules.",
+    image: "/images/business.jpg",
     iconName: "Landmark",
   },
   {
@@ -210,6 +222,7 @@ export const INDUSTRIES_WE_SERVE: IndustryCard[] = [
     name: "Startups & Enterprises",
     description:
       "Rapid SaaS MVPs, scalable multi-tenant cloud architectures, and polished product interfaces built to launch fast.",
+    image: "/images/startup.jpg",
     iconName: "Rocket",
   },
   {
@@ -217,6 +230,7 @@ export const INDUSTRIES_WE_SERVE: IndustryCard[] = [
     name: "Custom Business Solutions",
     description:
       "Bespoke software, AI-assisted workflows, and custom API integrations engineered around your unique operational blueprint.",
+    image: "/images/custom.jpg",
     iconName: "Cpu",
   },
 ];

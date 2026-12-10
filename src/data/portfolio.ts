@@ -12,6 +12,7 @@ export interface PortfolioConcept {
   category: Exclude<PortfolioCategory, "All">;
   title: string;
   industry: string;
+  image: string;
   summary: string;
   deviceType: "desktop" | "mobile" | "suite";
   capabilities: string[];
@@ -39,6 +40,7 @@ export const PORTFOLIO_ITEMS: PortfolioConcept[] = [
     category: "Websites",
     title: "Artisan Cafe & Fine Dining Experience",
     industry: "Cafes & Restaurants",
+    image: "/images/cafe.jpg",
     summary:
       "A conversion-focused hospitality website concept featuring QR table menus, instant reservation booking, and direct WhatsApp & payment-integrated takeaway.",
     deviceType: "desktop",
@@ -60,6 +62,7 @@ export const PORTFOLIO_ITEMS: PortfolioConcept[] = [
     category: "Mobile Applications",
     title: "IronCore Fitness & Member Companion",
     industry: "Gyms & Fitness Studios",
+    image: "/images/gym.jpg",
     summary:
       "A dual-interface fitness application concept pairing a member workout & QR check-in app with an owner dashboard for membership renewals and trainer schedules.",
     deviceType: "mobile",
@@ -81,6 +84,7 @@ export const PORTFOLIO_ITEMS: PortfolioConcept[] = [
     category: "Business Software",
     title: "MedPulse Hospital, Clinic & Pharmacy Hub",
     industry: "Healthcare & Medicals",
+    image: "/images/medical.jpg",
     summary:
       "An integrated healthcare software concept streamlining OPD token queues, doctor appointment scheduling, digital prescriptions, and pharmacy expiry alerts.",
     deviceType: "suite",
@@ -102,6 +106,7 @@ export const PORTFOLIO_ITEMS: PortfolioConcept[] = [
     category: "Business Software",
     title: "MartSync Departmental Store & POS System",
     industry: "Departmental Stores & Retail",
+    image: "/images/store.jpg",
     summary:
       "A unified retail management concept combining fast barcode billing, supplier ledgers, low-stock alerts, and a customer local-delivery mobile storefront.",
     deviceType: "suite",
@@ -123,6 +128,7 @@ export const PORTFOLIO_ITEMS: PortfolioConcept[] = [
     category: "Mobile Applications",
     title: "EduSphere School & Institute Portal",
     industry: "Schools & Education",
+    image: "/images/school.jpg",
     summary:
       "A connected campus concept uniting principals, teachers, parents, and students with instant attendance alerts, online fee receipts, homework, and exam reports.",
     deviceType: "mobile",
@@ -144,6 +150,7 @@ export const PORTFOLIO_ITEMS: PortfolioConcept[] = [
     category: "Custom Solutions",
     title: "NexusOps Modular CRM, HRMS & AI Automation",
     industry: "Custom Business Workflows",
+    image: "/images/custom.jpg",
     summary:
       "A bespoke enterprise software concept connecting lead pipelines, employee payroll, automated WhatsApp notifications, and role-based executive dashboards.",
     deviceType: "desktop",
