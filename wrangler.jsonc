@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "newgenesis-agency",
+  "compatibility_date": "2026-12-07",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "newgenesis-agency"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "newgenesis-inquiries",
+      "database_id": "f4e70af1-ba21-416d-9056-36e7e0348898",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

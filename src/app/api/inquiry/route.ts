@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { promises as fs } from "node:fs";
-import path from "node:path";
-import crypto from "node:crypto";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { SERVICE_DROPDOWN_OPTIONS } from "@/data/agency";
 import { buildWhatsAppUrl } from "@/config/site";
 
@@ -16,6 +14,15 @@ interface InquiryPayload {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_REGEX = /^[+\d][\d\s()-]{6,20}$/;
+
+function generateReferenceId(): string {
+  const bytes = new Uint8Array(3);
+  crypto.getRandomValues(bytes);
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0"))
+    .join("")
+    .toUpperCase();
+  return `NG-${hex}`;
+}
 
 export async function POST(req: NextRequest) {
   let body: InquiryPayload;
@@ -41,7 +48,8 @@ export async function POST(req: NextRequest) {
   const fieldErrors: Record<string, string> = {};
 
   if (fullName.length < 2 || fullName.length > 120) {
-    fieldErrors.fullName = "Please enter your full name (at least 2 characters).";
+    fieldErrors.fullName =
+      "Please enter your full name (at least 2 characters).";
   }
   if (!EMAIL_REGEX.test(email)) {
     fieldErrors.email = "Please enter a valid email address.";
@@ -72,37 +80,75 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const referenceId = `NG-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
-  const record = {
-    referenceId,
-    submittedAt: new Date().toISOString(),
-    fullName,
-    email,
-    phone,
-    businessName: businessName || null,
-    serviceType,
-    description,
-  };
+  const referenceId = generateReferenceId();
+  const submittedAt = new Date().toISOString();
 
   try {
-    const dataDir = path.join(process.cwd(), "data");
-    await fs.mkdir(dataDir, { recursive: true });
-    await fs.appendFile(
-      path.join(dataDir, "inquiries.jsonl"),
-      JSON.stringify(record) + "\n",
-      "utf8"
-    );
+    const { env } = await getCloudflareContext({ async: true });
 
-    const webhookUrl = process.env.INQUIRY_WEBHOOK_URL;
+    if (!env?.DB) {
+      console.error("Cloudflare D1 binding `DB` is not configured.");
+      return NextResponse.json(
+        {
+          ok: false,
+          error:
+            "Database service is not configured in this environment. Please contact us directly via WhatsApp or Email.",
+        },
+        { status: 500 }
+      );
+    }
+
+    await env.DB.prepare(
+      `INSERT INTO inquiries (
+        reference_id,
+        submitted_at,
+        full_name,
+        email,
+        phone,
+        business_name,
+        service_type,
+        description,
+        status
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+      .bind(
+        referenceId,
+        submittedAt,
+        fullName,
+        email,
+        phone,
+        businessName || null,
+        serviceType,
+        description,
+        "new"
+      )
+      .run();
+
+    const envRecord = env as unknown as Record<string, unknown>;
+    const webhookUrl =
+      typeof envRecord.INQUIRY_WEBHOOK_URL === "string"
+        ? envRecord.INQUIRY_WEBHOOK_URL
+        : process.env.INQUIRY_WEBHOOK_URL;
+
     if (webhookUrl) {
       await fetch(webhookUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(record),
+        body: JSON.stringify({
+          referenceId,
+          submittedAt,
+          fullName,
+          email,
+          phone,
+          businessName: businessName || null,
+          serviceType,
+          description,
+          status: "new",
+        }),
       });
     }
   } catch (err) {
-    console.error("Failed to persist inquiry:", err);
+    console.error("Failed to persist inquiry to D1:", err);
     return NextResponse.json(
       {
         ok: false,
@@ -129,7 +175,7 @@ export async function POST(req: NextRequest) {
     {
       ok: true,
       referenceId,
-      submittedAt: record.submittedAt,
+      submittedAt,
       whatsappUrl: buildWhatsAppUrl(whatsappSummary),
     },
     { status: 201 }

@@ -1,8 +1,10 @@
 # Dependencies
 /node_modules
 
-# Next.js build output
+# Next.js & OpenNext / Cloudflare build output
 /.next/
+/.open-next/
+/.wrangler/
 /out/
 
 # Local inquiry storage & logs
