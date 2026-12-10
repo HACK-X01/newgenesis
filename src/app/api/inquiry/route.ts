@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { SERVICE_DROPDOWN_OPTIONS } from "@/data/agency";
-import { buildWhatsAppUrl } from "@/config/site";
+import { SITE_CONFIG, buildWhatsAppUrl } from "@/config/site";
 
 interface InquiryPayload {
   fullName?: unknown;
@@ -160,7 +160,7 @@ export async function POST(req: NextRequest) {
   }
 
   const whatsappSummary = [
-    `Hello NEWGENESIS (Babudi), I just submitted an inquiry (${referenceId}):`,
+    `Hello ${SITE_CONFIG.brandName} (${SITE_CONFIG.contactPerson}), I just submitted an inquiry (${referenceId}):`,
     `Name: ${fullName}`,
     businessName ? `Business: ${businessName}` : null,
     `Service: ${serviceType}`,
